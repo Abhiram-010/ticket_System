@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scaler HelpDesk — Student Ticket Dashboard</title>
+    <!-- Tailwind CSS via CDN for clean, responsive styling without custom CSS files -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter for clean dashboard typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Smooth custom scrollbar for ticket lists */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Target your logo container (e.g., .logo-box or the div wrapping your img) */
+        .logo-box {
+         width: 40px;
+         height: 40px;
+         flex-shrink: 0;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         border-radius: 8px; /* Optional: softens the corners */
+         overflow: hidden;
+        }
+
+        /* Force the image to stay strictly inside the container */
+        .logo-box img {
+         width: 100%;
+         height: 100%;
+         object-fit: contain;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col md:flex-row">
+
+    <!-- ===================================================================== -->
+    <!-- 1. SIDEBAR NAVIGATION (Scaler-inspired Deep Slate & Royal Blue Theme) -->
+    <!-- ===================================================================== -->
+    <aside class="w-full md:w-64 bg-slate-900 text-white flex flex-col justify-between shrink-0 shadow-lg">
+        <div>
+            <!-- Brand Header -->
+            <div class="p-6 border-b border-slate-800 flex items-center justify-between md:justify-start gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="logo-box">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAMAAABC4vDmAAAAkFBMVEX///8bjt8FU6UCedMZdtMAR6GfxO2bvOHv8/PK4PCGvOSFncQspukMi94AdNIroecAgtvX4/MAiN42k9z0+fslfc8imuQ2fNHa7PcAadAAetE9p+f///sPaMCqvNUASqKyyurO6/TL4OgANZoAYMyRuOW80uAQkt4AVrbD5fEAbs/C1umhyegAQJ7f6O6wzucEVpB/AAAC4ElEQVR4nO3bbXPSQBiF4dAEJbqwWNtUYCsk1tYEtf//35nIS0uycXb3ObuuznNm+JbSa+6hkDRDkvB4PB6Px+PxeP/EqrfkfX0Em+qnplkQ9+091lSKp5S2dXo/xaJqWVBR6f0VFlUKKQtqpyssqi4kFdWZkCjVdaKhfneComopqaiDCYgqN4KIOnYCospCUlEnEwqlyo0kos6dYKiyEIJa6mzCoFS9EUTUq04YlOo60VAXJgTq0ImEujQhUN3fHQ3VM9FRp04EVN9ERamklIKIGpjIqHMnZ9TQRESpl06uKI2JhlK1EESUzkRBqfZchYrSmkioi05OKL3JHdXv1KJk95BFZrxUbyKgSrG5nOxOFIQobo13pze5olRSVZ9G9sF4+RaKSvbNjdsPvt4MiWo7Zc0MgJoiS+XtlXlcqLZTusgiQyX5apHFhTp2igvVdWpDxYU6dIoLdewUFerUKSbUuVM8KFWtT53iQVUvnWJBqTx9IcWCuugUB6rXKQ5Ur1MMKPXY6xQDqjt/igyl9oNO2aKZKZvfrz2Ygqqy9WBpmltN25WCenM90Wxus2UOR811KKsxilGMYhSjGMUoRjGKUf8Xajm2v4kau275rjvaDvXjsyNqPnYbJCejTEwjpcaukMmoqYkpMMqoU2CUWaewKMNOQVGmnUKivhibwqG25qZgKItOwVA2nUKhrDoFQtl1CoOy7BQEZdspBMr4fTwgyr6Tf5RDJ+8o88+7cCinTp5Rbp38olxNHlFbZ5NHlOPr6Q+oG/32epTu0J/uphHUx5Hpjp1Mbu+Gy56tbhmaoEY21x+cDm+trnYEE+IfHJO0f2s1a0gmPyhaJz8oYicvKGonHyhyJw+oB7oJjgJ0gqMQndAoSCcw6mGHIGFRDeXzzhMK1QmJAr2eoKjVDkXCoYCdYChkJxBqAe0EQmE7tajlNXngTkmyf0ffM5bUfe0K8Bz0p+DxeDwej8cb7BcBr5g89UH/QwAAAABJRU5ErkJggg==" alt="" class="brand-logo" />
+                    </div>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-base tracking-wide text-white">SCALER</h1>
+                        <p class="text-xs text-slate-400">Student Support Portal</p>
+                    </div>
+                </div>
+                <!-- Mobile Raise Ticket Trigger -->
+                <button id="mobile-raise-btn" class="md:hidden bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-3 py-2 rounded-lg transition">
+                    + New Ticket
+                </button>
+            </div>
+
+            <!-- Navigation Links (Status Filters) -->
+            <nav class="p-4 space-y-1.5" aria-label="Ticket Status Navigation">
+                <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                    Ticket Views
+                </p>
+
+                <button data-status="All" class="nav-filter-btn active w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium bg-blue-600 text-white transition">
+                    <span class="flex items-center gap-2.5">
+                        <span>📋</span> All Tickets
+                    </span>
+                    <span id="nav-count-all" class="text-xs bg-blue-700 px-2 py-0.5 rounded-full">0</span>
+                </button>
+
+                <button data-status="Open" class="nav-filter-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                    <span class="flex items-center gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span> Open
+                    </span>
+                    <span id="nav-count-open" class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full">0</span>
+                </button>
+
+                <button data-status="In Progress" class="nav-filter-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                    <span class="flex items-center gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-blue-400"></span> In Progress
+                    </span>
+                    <span id="nav-count-progress" class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full">0</span>
+                </button>
+
+                <button data-status="Resolved" class="nav-filter-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                    <span class="flex items-center gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Resolved
+                    </span>
+                    <span id="nav-count-resolved" class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Student Profile & Demo Reset Footer -->
+        <div class="p-4 border-t border-slate-800 space-y-3">
+            <div class="flex items-center gap-3 px-2">
+                <div class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold text-blue-300">
+                    AW
+                </div>
+                <div class="overflow-hidden">
+                    <p class="text-sm font-medium text-white truncate">Abhiram</p>
+                    <p class="text-xs text-slate-400 truncate">Batch: CS-2026 • Roll 10535</p>
+                </div>
+            </div>
+
+            <!-- Useful for resetting demo data during Viva presentation -->
+            <button id="reset-demo-btn" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 hover:text-white border border-slate-700 transition">
+                <span>🔄</span> Reset Demo Data
+            </button>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- 2. MAIN CONTENT WORKSPACE                                             -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 flex flex-col min-w-0">
+
+        <!-- Top Header Bar -->
+        <header class="bg-white border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sticky top-0 z-10">
+            <div>
+                <h2 class="text-xl font-bold text-slate-900">Help & Doubt Resolution</h2>
+                <p class="text-sm text-slate-500">Raise academic queries, track mentor replies, and manage support tickets.</p>
+            </div>
+
+            <button id="open-modal-btn" class="hidden md:inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+                <span class="text-lg leading-none">+</span> Raise New Ticket
+            </button>
+        </header>
+
+        <!-- Notification Banner (Replaces native alert() for clean UX) -->
+        <div id="toast-banner" class="hidden mx-6 mt-4 px-4 py-3 rounded-xl text-sm font-medium flex items-center justify-between shadow-sm transition-all">
+            <span id="toast-message">Action completed!</span>
+            <button id="close-toast-btn" class="text-xs opacity-75 hover:opacity-100 ml-4 font-bold">✕</button>
+        </div>
+
+        <!-- Workspace Body -->
+        <div class="p-6 space-y-6 max-w-6xl w-full mx-auto">
+
+            <!-- 2A. Top Stats Summary Cards -->
+            <section class="grid grid-cols-1 sm:grid-cols-3 gap-4" aria-label="Ticket Statistics">
+                <!-- Total Tickets Card -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Tickets</p>
+                        <p id="stat-total" class="text-3xl font-bold text-slate-900 mt-1">0</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
+                        🎫
+                    </div>
+                </div>
+
+                <!-- Open Tickets Card -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Open / Pending</p>
+                        <p id="stat-open" class="text-3xl font-bold text-amber-600 mt-1">0</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+                        ⏳
+                    </div>
+                </div>
+
+                <!-- Resolved Tickets Card -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Resolved</p>
+                        <p id="stat-resolved" class="text-3xl font-bold text-emerald-600 mt-1">0</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+                        ✅
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2B. Search & Category Filter Controls -->
+            <section class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- Search Input -->
+                <div class="relative flex-1 max-w-md">
+                    <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 text-sm">🔍</span>
+                    <input
+                        type="text"
+                        id="search-input"
+                        placeholder="Search by Ticket ID, title, or topic..."
+                        class="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition"
+                    >
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap items-center gap-2" id="category-filter-group">
+                    <span class="text-xs font-medium text-slate-400 mr-1">Category:</span>
+                    <button data-category="All" class="cat-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white transition">
+                        All
+                    </button>
+                    <button data-category="Java / DSA" class="cat-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                        Java / IPS
+                    </button>
+                    <button data-category="Java / DSA" class="cat-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                        Web Development
+                    </button>
+                    <button data-category="Linear Algebra" class="cat-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                        Linear Algebra
+                    </button>
+                    <button data-category="Assignment / Portal" class="cat-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                        Assignment / Portal
+                    </button>
+                    <button data-category="Doubt Session" class="cat-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                        Doubt Session
+                    </button>
+                </div>
+            </section>
+
+            <!-- 2C. Dynamic Ticket List Container -->
+            <section aria-label="Ticket List">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 id="list-heading" class="text-sm font-semibold text-slate-700">Showing All Tickets</h3>
+                    <span id="visible-count-label" class="text-xs text-slate-400">0 tickets found</span>
+                </div>
+
+                <!-- JavaScript dynamically injects Ticket Cards inside this container -->
+                <div id="tickets-container" class="space-y-4"></div>
+
+                <!-- Empty State (Shown when search/filter yields 0 tickets) -->
+                <div id="empty-state" class="hidden bg-white border border-dashed border-slate-300 rounded-xl p-10 text-center">
+                    <div class="text-4xl mb-2">📭</div>
+                    <h4 class="text-base font-semibold text-slate-800">No matching tickets found</h4>
+                    <p class="text-sm text-slate-500 mt-1">Try clearing your search filter or raise a new support ticket.</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 3. RAISE NEW TICKET MODAL                                             -->
+    <!-- ===================================================================== -->
+    <div id="ticket-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden animate-fade-in">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Raise a New Support Ticket</h3>
+                    <p class="text-xs text-slate-500">Teaching Assistants typically respond within 2 hours.</p>
+                </div>
+                <button id="close-modal-btn" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200 flex items-center justify-center transition">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Modal Form -->
+            <form id="new-ticket-form" class="p-6 space-y-4">
+                <!-- Ticket Title -->
+                <div>
+                    <label for="ticket-title" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                        Issue Summary / Title *
+                    </label>
+                    <input
+                        type="text"
+                        id="ticket-title"
+                        required
+                        placeholder="e.g., Confusion in Time Complexity of Merge Sort"
+                        class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    >
+                </div>
+
+                <!-- Category & Priority Row -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="ticket-category" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                            Category *
+                        </label>
+                        <select id="ticket-category" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="Java / DSA">Java / IPS</option>
+                            <option value="Linear Algebra">Web Developement</option>
+                            <option value="Linear Algebra">Linear Algebra</option>
+                            <option value="Assignment / Portal">Assignment / Portal</option>
+                            <option value="Doubt Session">Doubt Session</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="ticket-priority" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                            Priority *
+                        </label>
+                        <select id="ticket-priority" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Detailed Description -->
+                <div>
+                    <label for="ticket-desc" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                        Detailed Description *
+                    </label>
+                    <textarea
+                        id="ticket-desc"
+                        rows="3"
+                        required
+                        placeholder="Explain your doubt clearly, including any code logic or assignment question number..."
+                        class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    ></textarea>
+                </div>
+
+                <!-- Form Buttons -->
+                <div class="pt-2 flex items-center justify-end gap-3 border-t border-slate-100">
+                    <button type="button" id="cancel-modal-btn" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-xl transition">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm transition">
+                        Submit Ticket
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 4. VANILLA JAVASCRIPT (Beginner-Friendly DOM Manipulation Logic)      -->
+    <!-- ===================================================================== -->
+    <script>
+        /* ===================================================================
+           SECTION 1: INITIAL DATA & APPLICATION STATE
+           =================================================================== */
+
+        // Key used to save and retrieve tickets in browser's localStorage
+        const STORAGE_KEY = "scaler_student_tickets_v1";
+
+        // Pre-loaded sample student tickets for instant demonstration
+        const DEFAULT_TICKETS = [
+            {
+                id: "TKT-101",
+                title: "Explicit Typecasting from double to int in Java",
+                category: "Java / DSA",
+                priority: "Medium",
+                status: "Open",
+                description: "When converting double d = 9.78 to int in Java, does it round off or truncate the decimal part? Also facing precision loss in long to float.",
+                createdAt: "Today, 10:15 AM",
+                replies: [
+                    {
+                        author: "TA Mentor (Rohan)",
+                        text: "Explicit narrowing typecasting in Java truncates the decimal part (9.78 becomes 9). Use Math.round() if you need rounding."
+                    }
+                ]
+            },
+            {
+                id: "TKT-102",
+                title: "Finding Rank of a 3x3 Matrix using Row Echelon Form",
+                category: "Linear Algebra",
+                priority: "High",
+                status: "In Progress",
+                description: "In Lecture 4 practice sheet Q3, after applying R2 -> R2 - 2R1, the entire third row became zero. Does that mean the rank is 2?",
+                createdAt: "Yesterday, 4:40 PM",
+                replies: []
+            },
+            {
+                id: "TKT-103",
+                title: "Assignment Test Case #4 Failing with Time Limit Exceeded",
+                category: "Assignment / Portal",
+                priority: "Low",
+                status: "Resolved",
+                description: "My nested loop solution for Subarray Sum Equals K passes sample tests but gives TLE on large inputs (N = 10^5).",
+                createdAt: "2 days ago",
+                replies: [
+                    {
+                        author: "TA Mentor (Priya)",
+                        text: "For N = 10^5, an O(N^2) nested loop takes ~10^10 operations. Optimize it to O(N) using Prefix Sum + HashMap."
+                    }
+                ]
+            }
+        ];
+
+        // Application State Variables (Single Source of Truth)
+        let tickets = [];
+        let currentStatusFilter = "All";
+        let currentCategoryFilter = "All";
+        let currentSearchQuery = "";
+
+        /* ===================================================================
+           SECTION 2: SELECTING DOM ELEMENTS (getElementById & querySelectorAll)
+           =================================================================== */
+
+        const ticketsContainer = document.getElementById("tickets-container");
+        const emptyState = document.getElementById("empty-state");
+        const listHeading = document.getElementById("list-heading");
+        const visibleCountLabel = document.getElementById("visible-count-label");
+
+        // Stat Counter Elements
+        const statTotal = document.getElementById("stat-total");
+        const statOpen = document.getElementById("stat-open");
+        const statResolved = document.getElementById("stat-resolved");
+
+        // Sidebar Badge Counter Elements
+        const navCountAll = document.getElementById("nav-count-all");
+        const navCountOpen = document.getElementById("nav-count-open");
+        const navCountProgress = document.getElementById("nav-count-progress");
+        const navCountResolved = document.getElementById("nav-count-resolved");
+
+        // Search & Filter Controls
+        const searchInput = document.getElementById("search-input");
+        const navFilterButtons = document.querySelectorAll(".nav-filter-btn");
+        const catFilterButtons = document.querySelectorAll(".cat-filter-btn");
+
+        // Modal & Form Elements
+        const ticketModal = document.getElementById("ticket-modal");
+        const openModalBtn = document.getElementById("open-modal-btn");
+        const mobileRaiseBtn = document.getElementById("mobile-raise-btn");
+        const closeModalBtn = document.getElementById("close-modal-btn");
+        const cancelModalBtn = document.getElementById("cancel-modal-btn");
+        const newTicketForm = document.getElementById("new-ticket-form");
+
+        // Toast & Demo Reset Elements
+        const toastBanner = document.getElementById("toast-banner");
+        const toastMessage = document.getElementById("toast-message");
+        const closeToastBtn = document.getElementById("close-toast-btn");
+        const resetDemoBtn = document.getElementById("reset-demo-btn");
+
+        /* ===================================================================
+           SECTION 3: LOCALSTORAGE PERSISTENCE HELPERS
+           =================================================================== */
+
+        // Load tickets from localStorage, or fall back to DEFAULT_TICKETS
+        function loadTicketsFromStorage() {
+            const savedData = localStorage.getItem(STORAGE_KEY);
+            if (savedData) {
+                try {
+                    tickets = JSON.parse(savedData);
+                } catch (error) {
+                    tickets = JSON.parse(JSON.stringify(DEFAULT_TICKETS));
+                }
+            } else {
+                tickets = JSON.parse(JSON.stringify(DEFAULT_TICKETS));
+                saveTicketsToStorage();
+            }
+        }
+
+        // Save current tickets array as a JSON string into localStorage
+        function saveTicketsToStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(tickets));
+        }
+
+        // Show non-blocking notification banner (Better UX than alert())
+        let toastTimeout;
+        function showToast(message, type = "success") {
+            toastMessage.textContent = message;
+            toastBanner.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "border-emerald-200", "bg-blue-50", "text-blue-800", "border-blue-200");
+
+            if (type === "info") {
+                toastBanner.classList.add("bg-blue-50", "text-blue-800", "border", "border-blue-200");
+            } else {
+                toastBanner.classList.add("bg-emerald-50", "text-emerald-800", "border", "border-emerald-200");
+            }
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastBanner.classList.add("hidden");
+            }, 3500);
+        }
+
+        /* ===================================================================
+           SECTION 4: STYLING BADGE HELPERS (Pure JS Mapping)
+           =================================================================== */
+
+        function getPriorityBadgeClasses(priority) {
+            if (priority === "High") return "bg-rose-50 text-rose-700 border-rose-200";
+            if (priority === "Medium") return "bg-amber-50 text-amber-700 border-amber-200";
+            return "bg-slate-100 text-slate-600 border-slate-200";
+        }
+
+        function getStatusBadgeClasses(status) {
+            if (status === "Resolved") return "bg-emerald-50 text-emerald-700 border-emerald-200";
+            if (status === "In Progress") return "bg-blue-50 text-blue-700 border-blue-200";
+            return "bg-amber-50 text-amber-700 border-amber-200";
+        }
+
+        /* ===================================================================
+           SECTION 5: CORE DOM RENDERING FUNCTIONS
+           =================================================================== */
+
+        // Update all top stat cards and sidebar badge counts
+        function updateDashboardCounters() {
+            const total = tickets.length;
+            const openCount = tickets.filter(t => t.status === "Open").length;
+            const progressCount = tickets.filter(t => t.status === "In Progress").length;
+            const resolvedCount = tickets.filter(t => t.status === "Resolved").length;
+
+            // Update Top Stat Cards
+            statTotal.textContent = total;
+            statOpen.textContent = openCount + progressCount;
+            statResolved.textContent = resolvedCount;
+
+            // Update Sidebar Badges
+            navCountAll.textContent = total;
+            navCountOpen.textContent = openCount;
+            navCountProgress.textContent = progressCount;
+            navCountResolved.textContent = resolvedCount;
+        }
+
+        // Main Render Function: Filters array & builds DOM nodes with createElement
+        function renderTickets() {
+            // 1. Update summary counters first
+            updateDashboardCounters();
+
+            // 2. Filter tickets based on Status, Category, and Search Query
+            const filteredTickets = tickets.filter(ticket => {
+                const matchesStatus = currentStatusFilter === "All" || ticket.status === currentStatusFilter;
+                const matchesCategory = currentCategoryFilter === "All" || ticket.category === currentCategoryFilter;
+                const query = currentSearchQuery.toLowerCase().trim();
+                const matchesSearch =
+                    ticket.id.toLowerCase().includes(query) ||
+                    ticket.title.toLowerCase().includes(query) ||
+                    ticket.description.toLowerCase().includes(query) ||
+                    ticket.category.toLowerCase().includes(query);
+
+                return matchesStatus && matchesCategory && matchesSearch;
+            });
+
+            // 3. Update section headings
+            listHeading.textContent = currentStatusFilter === "All"
+                ? "Showing All Tickets"
+                : `Showing "${currentStatusFilter}" Tickets`;
+            visibleCountLabel.textContent = `${filteredTickets.length} ticket${filteredTickets.length === 1 ? "" : "s"} found`;
+
+            // 4. Clear existing DOM cards before re-rendering
+            ticketsContainer.innerHTML = "";
+
+            // 5. Toggle Empty State if no tickets match
+            if (filteredTickets.length === 0) {
+                emptyState.classList.remove("hidden");
+                return;
+            } else {
+                emptyState.classList.add("hidden");
+            }
+
+            // 6. Create and append a DOM card for each matching ticket
+            filteredTickets.forEach(ticket => {
+                const card = createTicketCardElement(ticket);
+                ticketsContainer.appendChild(card);
+            });
+        }
+
+        // Helper function that builds a single Ticket Card DOM element
+        function createTicketCardElement(ticket) {
+            const card = document.createElement("article");
+            card.className = "bg-white rounded-xl border border-slate-200 p-5 shadow-xs hover:shadow-md transition";
+
+            // Build replies HTML if mentor/student replies exist
+            let repliesHTML = "";
+            if (ticket.replies && ticket.replies.length > 0) {
+                const items = ticket.replies.map(reply => `
+                    <div class="bg-slate-50 border-l-4 border-blue-500 p-3 rounded-r-lg text-xs">
+                        <p class="font-semibold text-slate-800">${escapeHTML(reply.author)}</p>
+                        <p class="text-slate-600 mt-0.5">${escapeHTML(reply.text)}</p>
+                    </div>
+                `).join("");
+                repliesHTML = `<div class="mt-3 space-y-2">${items}</div>`;
+            }
+
+            card.innerHTML = `
+                <!-- Card Top Row: ID, Badges & Status Selector -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-mono text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">
+                            #${escapeHTML(ticket.id)}
+                        </span>
+                        <span class="text-xs font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">
+                            ${escapeHTML(ticket.category)}
+                        </span>
+                        <span class="text-xs font-semibold border px-2.5 py-0.5 rounded-full ${getPriorityBadgeClasses(ticket.priority)}">
+                            ${escapeHTML(ticket.priority)} Priority
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-semibold border px-2.5 py-1 rounded-full ${getStatusBadgeClasses(ticket.status)}">
+                            ${escapeHTML(ticket.status)}
+                        </span>
+                        <select aria-label="Change ticket status" class="status-select text-xs border border-slate-200 rounded-lg px-2 py-1 bg-slate-50 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="Open" ${ticket.status === "Open" ? "selected" : ""}>Open</option>
+                            <option value="In Progress" ${ticket.status === "In Progress" ? "selected" : ""}>In Progress</option>
+                            <option value="Resolved" ${ticket.status === "Resolved" ? "selected" : ""}>Resolved</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Card Body: Title & Description -->
+                <div class="mt-3">
+                    <h4 class="text-base font-bold text-slate-900">${escapeHTML(ticket.title)}</h4>
+                    <p class="text-sm text-slate-600 mt-1 leading-relaxed">${escapeHTML(ticket.description)}</p>
+                </div>
+
+                <!-- Mentor / Student Discussion Thread -->
+                ${repliesHTML}
+
+                <!-- Quick Reply Form (Hidden until toggled) -->
+                <div class="reply-box hidden mt-3 pt-3 border-t border-slate-100">
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" class="reply-input flex-1 text-xs px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Add a follow-up comment or TA mentor reply...">
+                        <button type="button" class="send-reply-btn bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
+                            Post Reply
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card Footer: Timestamp & Action Buttons -->
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                    <span>Raised: ${escapeHTML(ticket.createdAt)}</span>
+                    <div class="flex items-center gap-3">
+                        <button type="button" class="toggle-reply-btn text-blue-600 hover:text-blue-800 font-semibold flex items-center gap-1 transition">
+                            💬 Reply (${ticket.replies ? ticket.replies.length : 0})
+                        </button>
+                        <button type="button" class="delete-ticket-btn text-rose-500 hover:text-rose-700 font-semibold flex items-center gap-1 transition">
+                            🗑️ Delete
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            // Attach Event Listeners directly to the newly created card controls
+            const statusSelect = card.querySelector(".status-select");
+            statusSelect.addEventListener("change", (event) => {
+                updateTicketStatus(ticket.id, event.target.value);
+            });
+
+            const toggleReplyBtn = card.querySelector(".toggle-reply-btn");
+            const replyBox = card.querySelector(".reply-box");
+            const replyInput = card.querySelector(".reply-input");
+            toggleReplyBtn.addEventListener("click", () => {
+                replyBox.classList.toggle("hidden");
+                if (!replyBox.classList.contains("hidden")) {
+                    replyInput.focus();
+                }
+            });
+
+            const sendReplyBtn = card.querySelector(".send-reply-btn");
+            sendReplyBtn.addEventListener("click", () => {
+                const replyText = replyInput.value.trim();
+                if (replyText) {
+                    addReplyToTicket(ticket.id, replyText);
+                }
+            });
+
+            const deleteBtn = card.querySelector(".delete-ticket-btn");
+            deleteBtn.addEventListener("click", () => {
+                deleteTicket(ticket.id);
+            });
+
+            return card;
+        }
+
+        // Prevent XSS when inserting user-typed strings into innerHTML
+        function escapeHTML(str) {
+            const div = document.createElement("div");
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        /* ===================================================================
+           SECTION 6: CRUD OPERATIONS (Create, Update, Reply, Delete)
+           =================================================================== */
+
+        // CREATE: Add a new ticket from modal form submission
+        function createNewTicket(title, category, priority, description) {
+            const nextNumber = 101 + tickets.length + Math.floor(Math.random() * 50);
+            const newTicket = {
+                id: `TKT-${nextNumber}`,
+                title: title,
+                category: category,
+                priority: priority,
+                status: "Open",
+                description: description,
+                createdAt: "Just now",
+                replies: []
+            };
+
+            // Add new ticket to the top of the array
+            tickets.unshift(newTicket);
+            saveTicketsToStorage();
+            renderTickets();
+            showToast(`Ticket #${newTicket.id} raised successfully!`);
+        }
+
+        // UPDATE: Change status (Open -> In Progress -> Resolved)
+        function updateTicketStatus(ticketId, newStatus) {
+            const ticket = tickets.find(t => t.id === ticketId);
+            if (ticket) {
+                ticket.status = newStatus;
+                saveTicketsToStorage();
+                renderTickets();
+                showToast(`Ticket #${ticketId} marked as "${newStatus}".`, "info");
+            }
+        }
+
+        // UPDATE: Append a comment/reply to a ticket
+        function addReplyToTicket(ticketId, replyText) {
+            const ticket = tickets.find(t => t.id === ticketId);
+            if (ticket) {
+                ticket.replies.push({
+                    author: "Aarav Sharma (Student / Demo)",
+                    text: replyText
+                });
+                saveTicketsToStorage();
+                renderTickets();
+                showToast(`Reply added to #${ticketId}.`);
+            }
+        }
+
+        // DELETE: Remove a ticket from the array and re-render
+        function deleteTicket(ticketId) {
+            tickets = tickets.filter(t => t.id !== ticketId);
+            saveTicketsToStorage();
+            renderTickets();
+            showToast(`Ticket #${ticketId} removed.`, "info");
+        }
+
+        /* ===================================================================
+           SECTION 7: EVENT LISTENERS & INITIALIZATION
+           =================================================================== */
+
+        // Modal Open / Close Controls
+        function openModal() {
+            ticketModal.classList.remove("hidden");
+            document.getElementById("ticket-title").focus();
+        }
+
+        function closeModal() {
+            ticketModal.classList.add("hidden");
+            newTicketForm.reset();
+        }
+
+        openModalBtn.addEventListener("click", openModal);
+        mobileRaiseBtn.addEventListener("click", openModal);
+        closeModalBtn.addEventListener("click", closeModal);
+        cancelModalBtn.addEventListener("click", closeModal);
+
+        // Close modal when clicking outside the white dialog box
+        ticketModal.addEventListener("click", (event) => {
+            if (event.target === ticketModal) {
+                closeModal();
+            }
+        });
+
+        // Handle New Ticket Form Submission
+        newTicketForm.addEventListener("submit", (event) => {
+            event.preventDefault(); // Prevent page refresh
+            const title = document.getElementById("ticket-title").value.trim();
+            const category = document.getElementById("ticket-category").value;
+            const priority = document.getElementById("ticket-priority").value;
+            const description = document.getElementById("ticket-desc").value.trim();
+
+            if (!title || !description) return;
+
+            createNewTicket(title, category, priority, description);
+            closeModal();
+        });
+
+        // Sidebar Status Navigation Filter Buttons
+        navFilterButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                // Reset active styles on all sidebar buttons
+                navFilterButtons.forEach(btn => {
+                    btn.classList.remove("bg-blue-600", "text-white");
+                    btn.classList.add("text-slate-300", "hover:bg-slate-800");
+                });
+
+                // Highlight clicked button
+                button.classList.add("bg-blue-600", "text-white");
+                button.classList.remove("text-slate-300", "hover:bg-slate-800");
+
+                currentStatusFilter = button.getAttribute("data-status");
+                renderTickets();
+            });
+        });
+
+        // Category Filter Pills
+        catFilterButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                catFilterButtons.forEach(btn => {
+                    btn.classList.remove("bg-blue-600", "text-white", "font-semibold");
+                    btn.classList.add("bg-slate-100", "text-slate-600", "font-medium");
+                });
+
+                button.classList.add("bg-blue-600", "text-white", "font-semibold");
+                button.classList.remove("bg-slate-100", "text-slate-600", "font-medium");
+
+                currentCategoryFilter = button.getAttribute("data-category");
+                renderTickets();
+            });
+        });
+
+        // Live Search Input Filter
+        searchInput.addEventListener("input", (event) => {
+            currentSearchQuery = event.target.value;
+            renderTickets();
+        });
+
+        // Toast Close Button
+        closeToastBtn.addEventListener("click", () => {
+            toastBanner.classList.add("hidden");
+        });
+
+        // Reset Demo Data Button (Handy during viva presentations)
+        resetDemoBtn.addEventListener("click", () => {
+            tickets = JSON.parse(JSON.stringify(DEFAULT_TICKETS));
+            currentStatusFilter = "All";
+            currentCategoryFilter = "All";
+            currentSearchQuery = "";
+            searchInput.value = "";
+            saveTicketsToStorage();
+            renderTickets();
+            showToast("Demo tickets restored to default state!");
+        });
+
+        // Initialize App when DOM is ready
+        loadTicketsFromStorage();
+        renderTickets();
+    </script>
+</body>
+</html>
